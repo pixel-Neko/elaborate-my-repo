@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elaborate My Repo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131415'/%3E%3Cpath d='M16 26V16M16 18C16 12 9 13 9 8M16 18c0-6 7-5 7-10' stroke='%23f1f1ef' stroke-width='2.4' fill='none'/%3E%3Ccircle cx='9' cy='7' r='3' fill='%23f1f1ef'/%3E%3Ccircle cx='23' cy='7' r='3' fill='%23ff5a1f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css"></head><body>
+<main>
+ <canvas id="gl" aria-hidden="true"></canvas>
+ <canvas id="tags" role="img" aria-label="The project as a branching tree. Directories are branches and files are tips. Use the search box or the side panel to choose a file by keyboard."></canvas>
+ <div class="title"><h1>Elaborate My Repo</h1><nav id="trail" aria-label="Current folder"></nav></div>
+ <div class="keys" id="view" role="group" aria-label="View"><button data-v="2">2D</button><button data-v="3">3D</button></div>
+ <div class="keys" id="mode" role="group" aria-label="Show"><button data-l="map">Structure</button><button data-l="history">Most edited</button></div>
+ <p id="hint"></p>
+ <section id="start" hidden>
+  <h2 id="start-title">Paste a GitHub link</h2>
+  <form id="open"><input id="link" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" aria-labelledby="start-title" placeholder="github.com/owner/name"><button>Explore</button></form>
+  <p id="problem" role="alert"></p>
+  <button id="return" class="plain" type="button" hidden>Go back</button>
+ </section>
+ <section id="busy" role="status" hidden>
+  <h2 id="busy-name"></h2><div class="track"><i id="busy-bar"></i></div><p id="busy-step"></p>
+  <button id="cancel" class="plain" type="button">Cancel</button>
+ </section>
+ <div class="keys tools"><button id="in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id="out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button id="fit" aria-label="Show the whole tree"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div>
+</main>
+<div class="side"><div class="find"><input id="q" type="search" autocomplete="off" spellcheck="false" aria-label="Find a file" placeholder="Find a file"><div id="hits"></div></div><aside id="side" aria-label="Details"><p class="lead">Reading the project…</p></aside></div>
+<script type="module" src="/app.js"></script>
+</body></html>
